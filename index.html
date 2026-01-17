@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEXIS-officiel | Inscription</title>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --vert-bulletin: #27ae60;
+            /* Remplacement du blanc par des couleurs sombres */
+            --bg-dark: #1a1a2e; 
+            --card-dark: #16213e;
+            --text-light: #e94560;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Fond sombre pour éviter l'éblouissement */
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            font-family: 'Black Ops One', cursive;
+            font-size: clamp(2.2rem, 8vw, 4rem);
+            text-align: center;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #ff0000, #ffeb3b, #00d2ff, #3a7bd5);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: moveGradient 4s ease infinite;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #registration-form {
+            background: var(--card-dark);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 1px solid #0f3460;
+        }
+
+        /* Photo de profil obligatoire */
+        .photo-container {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px dashed #e94560;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            background: #0f3460;
+        }
+        #photo-preview { width: 100%; height: 100%; object-fit: cover; display: none; }
+
+        /* Champs colorés (Couleurs vives sur fond sombre) */
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-sizing: border-box;
+        }
+        .input-nom { background-color: #ffcccc; color: #b71c1c; }
+        .input-postnom { background-color: #ccffcc; color: #1b5e20; }
+        .input-tel { background-color: #ffffcc; color: #827717; }
+        .input-question { background-color: #e1bee7; color: #4a148c; }
+
+        #btn-submit {
+            background: linear-gradient(45deg, #e94560, #950740);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        #btn-submit:active { background: #ffeb3b; color: black; transform: scale(0.95); }
+
+        /* Bulletin Vert */
+        #bulletin {
+            display: none;
+            background-color: var(--vert-bulletin);
+            color: white;
+            width: 95%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: 0.8s ease-out;
+        }
+        #bulletin.show { display: block; opacity: 1; transform: translateY(0); }
+
+        .bulletin-photo { width: 110px; height: 110px; border-radius: 50%; border: 4px solid white; margin: 15px 0; }
+        .info-box { font-size: 1.1rem; margin: 10px 0; padding: 5px; border-bottom: 1px solid rgba(255,255,255,0.3); }
+
+        #confirmation { display: none; margin-top: 20px; }
+        .btn-yes { background: #2ecc71; color: white; padding: 10px 30px; border: none; border-radius: 8px; cursor: pointer; margin: 10px; font-weight: bold; }
+        .btn-no { background: #e74c3c; color: white; padding: 10px 30px; border: none; border-radius: 8px; cursor: pointer; margin: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>ALEXIS-officiel</h1>
+
+    <div id="registration-form">
+        <div class="photo-container" onclick="document.getElementById('photo-input').click()">
+            <span id="label-photo" style="font-size: 0.8rem; padding: 10px;">CLIQUEZ POUR AJOUTER PHOTO (Obligatoire)</span>
+            <img id="photo-preview" src="" alt="Profil">
+        </div>
+        <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="previewImage(event)">
+
+        <input type="text" id="nom" class="input-nom" placeholder="Nom">
+        <input type="text" id="postnom" class="input-postnom" placeholder="Post-nom">
+        <input type="tel" id="tel" class="input-tel" placeholder="Téléphone (10 chiffres)" maxlength="10">
+        <input type="text" id="provenance" class="input-question" placeholder="D'où venez-vous ? Quartier ?">
+
+        <button id="btn-submit" onclick="genererBulletin()">S'INSCRIRE</button>
+    </div>
+
+    <div id="bulletin">
+        <h2 style="font-family: 'Black Ops One';">IDENTIFICATION-officiel</h2>
+        <img id="res-photo" class="bulletin-photo" src="">
+        <div class="info-box"><strong>NOM :</strong> <span id="res-nom"></span></div>
+        <div class="info-box"><strong>POST-NOM :</strong> <span id="res-postnom"></span></div>
+        <div class="info-box"><strong>TÉLÉPHONE :</strong> <span id="res-tel"></span></div>
+        <div class="info-box"><strong>ADRESSE :</strong> <span id="res-adresse"></span></div>
+    </div>
+
+    <div id="confirmation">
+        <p><strong>Voici ton identifiant, est-ce correct ?</strong></p>
+        <button class="btn-yes" onclick="location.href='https://whatsapp.com/channel/0029Vb7heZb5a23yw3hT5X27'">YES</button>
+        <button class="btn-no" onclick="location.reload()">NO</button>
+    </div>
+
+    <script>
+        let photoChargee = false;
+
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('photo-preview');
+                output.src = reader.result;
+                output.style.display = 'block';
+                document.getElementById('label-photo').style.display = 'none';
+                photoChargee = true;
+            }
+            if(event.target.files[0]) reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function genererBulletin() {
+            const nom = document.getElementById('nom').value;
+            const postnom = document.getElementById('postnom').value;
+            const tel = document.getElementById('tel').value;
+            const provenance = document.getElementById('provenance').value;
+
+            // BLOQUER SI PAS DE PHOTO
+            if(!photoChargee) {
+                alert("ERREUR : Vous devez obligatoirement ajouter une photo de profil pour continuer !");
+                return;
+            }
+
+            if(!nom || !postnom || tel.length < 10 || !provenance) {
+                alert("Veuillez remplir toutes les informations.");
+                return;
+            }
+
+            document.getElementById('res-nom').innerText = nom;
+            document.getElementById('res-postnom').innerText = postnom;
+            document.getElementById('res-tel').innerText = tel;
+            document.getElementById('res-adresse').innerText = provenance;
+            document.getElementById('res-photo').src = document.getElementById('photo-preview').src;
+
+            document.getElementById('registration-form').style.display = 'none';
+            const bull = document.getElementById('bulletin');
+            bull.style.display = 'block';
+            setTimeout(() => { 
+                bull.classList.add('show'); 
+                document.getElementById('confirmation').style.display = 'block';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
